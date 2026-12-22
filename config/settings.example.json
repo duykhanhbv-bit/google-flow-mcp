@@ -1,0 +1,9 @@
+{
+  "flow_url": "https://flow.google.com/",
+  "cdp_url": "http://127.0.0.1:9222",
+  "launch_mode": "cdp",
+  "chrome_executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "chrome_profile_dir": "data/edge_profile",
+  "output_dir": "output",
+  "default_timeout_sec": 300
+}

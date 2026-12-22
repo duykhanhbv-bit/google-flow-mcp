@@ -1,0 +1,26 @@
+# Dữ liệu máy cục bộ: hồ sơ trình duyệt (phiên đăng nhập Google), log, trạng thái, sản phẩm
+data/
+output/
+.env
+*.log
+*.tmp
+cookies*.json
+*storage_state*.json
+
+# Nhật ký làm việc cá nhân của agent
+.agent/
+TASKS.md
+.claude/settings.local.json
+
+# Script sản xuất riêng từng video (gắn với dự án Flow cá nhân) và module gỡ dấu Gemini
+scripts/produce_*.py
+scripts/run_live_flow_production.py
+scripts/make_thumbnail_*.py
+scripts/compose_*_bgm.py
+scripts/watermark_unblend.py
+.claude/skills/*/scripts/watermark_unblend.py
+.claude/skills/*/assets/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/

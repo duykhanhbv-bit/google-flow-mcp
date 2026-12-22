@@ -1,0 +1,120 @@
+{
+  "new_project_button": [
+    {"by": "testid", "value": "new-project"},
+    {"by": "role", "value": "button", "name": "New project|Dự án mới|Create project|Tạo dự án|Tạo video", "exact": false},
+    {"by": "text", "value": "New project|Dự án mới|Tạo video", "exact": false},
+    {"by": "css", "value": "button[aria-label*='New project' i], button[aria-label*='Dự án mới' i]"}
+  ],
+  "project_title_input": [
+    {"by": "testid", "value": "project-title-input"},
+    {"by": "placeholder", "value": "Project name|Title|Tên dự án|Untitled", "exact": false},
+    {"by": "label", "value": "Project name|Title|Tên dự án", "exact": false},
+    {"by": "css", "value": "input[type='text']"}
+  ],
+  "project_card": [
+    {"by": "testid", "value": "project-card"},
+    {"by": "css", "value": "[data-project-id], a[href*='/project/']"}
+  ],
+  "prompt_input": [
+    {"by": "testid", "value": "prompt-input"},
+    {"by": "placeholder", "value": "Generate|Describe|Prompt|Mô tả|Nhập mô tả", "exact": false},
+    {"by": "role", "value": "textbox", "name": "Tiếp theo là gì|Mô tả video bạn muốn tạo|Prompt|Describe|Generate|Mô tả|Tạo quảng cáo", "exact": false},
+    {"by": "css", "value": "div[role='textbox'][aria-label*='Tiếp theo' i], div[role='textbox'][aria-label*='Mô tả' i], div[role='textbox'], [contenteditable='true'][role='textbox'], textarea, [contenteditable='true']"}
+  ],
+  "mode_selector": [
+    {"by": "testid", "value": "mode-selector"},
+    {"by": "role", "value": "combobox", "name": "Mode|Chế độ", "exact": false},
+    {"by": "css", "value": "select[name='mode'], [data-testid='mode-select']"}
+  ],
+  "mode_text_to_video": [
+    {"by": "testid", "value": "mode-text-to-video"},
+    {"by": "role", "value": "tab", "name": "Text to Video|Văn bản thành video", "exact": false},
+    {"by": "role", "value": "button", "name": "Text to Video|Văn bản thành video", "exact": false},
+    {"by": "text", "value": "Text to Video|Văn bản thành video", "exact": false}
+  ],
+  "mode_frames_to_video": [
+    {"by": "testid", "value": "mode-frames-to-video"},
+    {"by": "role", "value": "tab", "name": "Frames to Video|Khung hình thành video", "exact": false},
+    {"by": "role", "value": "button", "name": "Frames to Video|Khung hình thành video", "exact": false},
+    {"by": "text", "value": "Frames to Video|Khung hình thành video", "exact": false}
+  ],
+  "mode_ingredients_to_video": [
+    {"by": "testid", "value": "mode-ingredients-to-video"},
+    {"by": "role", "value": "tab", "name": "Ingredients to Video|Thành phần thành video", "exact": false},
+    {"by": "role", "value": "button", "name": "Ingredients to Video|Thành phần thành video", "exact": false},
+    {"by": "text", "value": "Ingredients to Video|Thành phần thành video", "exact": false}
+  ],
+  "mode_image": [
+    {"by": "testid", "value": "mode-image"},
+    {"by": "role", "value": "tab", "name": "Create Image|Image|Tạo ảnh", "exact": false},
+    {"by": "role", "value": "button", "name": "Create Image|Image|Tạo ảnh", "exact": false},
+    {"by": "text", "value": "Create Image|Tạo ảnh", "exact": false}
+  ],
+  "model_selector": [
+    {"by": "testid", "value": "model-selector"},
+    {"by": "role", "value": "combobox", "name": "Model|Veo|Mô hình", "exact": false},
+    {"by": "css", "value": "select[name='model']"}
+  ],
+  "aspect_ratio_selector": [
+    {"by": "testid", "value": "aspect-ratio-selector"},
+    {"by": "role", "value": "combobox", "name": "Aspect ratio|Ratio|Tỷ lệ", "exact": false},
+    {"by": "css", "value": "select[name='aspect_ratio']"}
+  ],
+  "upload_file_input": [
+    {"by": "testid", "value": "upload-input"},
+    {"by": "css", "value": "input[type='file']"}
+  ],
+  "upload_trigger_button": [
+    {"by": "testid", "value": "upload-trigger"},
+    {"by": "role", "value": "button", "name": "Add ingredient|Add frame|First frame|Last frame|Upload|Tải lên|Thêm ảnh", "exact": false},
+    {"by": "text", "value": "Add ingredient|Add frame|Upload|Tải lên", "exact": false}
+  ],
+  "generate_button": [
+    {"by": "testid", "value": "generate-btn"},
+    {"by": "role", "value": "button", "name": "Bắt đầu tạo|Generate|Create|Tạo", "exact": false},
+    {"by": "css", "value": "button[type='submit'][aria-label*='tạo' i], button[type='submit'], button[aria-label*='Generate' i]"}
+  ],
+  "video_result_element": [
+    {"by": "testid", "value": "generated-video"},
+    {"by": "css", "value": "video[src], video source[src], [data-testid='generated-video'] video"}
+  ],
+  "image_result_element": [
+    {"by": "testid", "value": "generated-image"},
+    {"by": "css", "value": "[data-testid='generated-image'] img, img[data-flow-result='image'], img[src*='googleusercontent']"}
+  ],
+  "add_to_scene_button": [
+    {"by": "testid", "value": "add-to-scene"},
+    {"by": "role", "value": "button", "name": "Add to scene|Thêm vào cảnh", "exact": false},
+    {"by": "text", "value": "Add to scene|Thêm vào cảnh", "exact": false}
+  ],
+  "scene_builder_tab": [
+    {"by": "testid", "value": "scene-builder-tab"},
+    {"by": "role", "value": "tab", "name": "Scene Builder|Dựng cảnh", "exact": false},
+    {"by": "role", "value": "button", "name": "Scene Builder|Dựng cảnh", "exact": false},
+    {"by": "text", "value": "Scene Builder", "exact": false}
+  ],
+  "extend_clip_button": [
+    {"by": "testid", "value": "extend-clip"},
+    {"by": "role", "value": "button", "name": "Extend|Mở rộng", "exact": false},
+    {"by": "text", "value": "Extend|Mở rộng", "exact": false}
+  ],
+  "jump_to_button": [
+    {"by": "testid", "value": "jump-to"},
+    {"by": "role", "value": "button", "name": "Jump to|Chuyển tiếp", "exact": false},
+    {"by": "text", "value": "Jump to", "exact": false}
+  ],
+  "download_clip_button": [
+    {"by": "testid", "value": "download-clip"},
+    {"by": "role", "value": "button", "name": "Download|Tải xuống", "exact": false},
+    {"by": "css", "value": "a[download], button[aria-label*='Download' i]"}
+  ],
+  "export_scene_button": [
+    {"by": "testid", "value": "export-scene"},
+    {"by": "role", "value": "button", "name": "Export|Download scene|Xuất video", "exact": false},
+    {"by": "text", "value": "Export|Download scene", "exact": false}
+  ],
+  "generation_error_banner": [
+    {"by": "testid", "value": "error-banner"},
+    {"by": "css", "value": "[role='alert'], .flow-error-banner"}
+  ]
+}

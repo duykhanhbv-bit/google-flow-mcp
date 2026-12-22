@@ -1,0 +1,141 @@
+{
+  "video_id": "rau_xanh_cho_be_v1.0",
+  "title": "Siêu Nhân Súp Lơ và bí mật của rau xanh",
+  "voice": "ngoc_huyen",
+  "speed": 0.92,
+  "style": "Bright, colorful 3D animated children's cartoon style, soft rounded shapes, warm cheerful lighting, smooth gentle camera movement, friendly and cute for young kids. No text, no letters, no captions, no watermark.",
+  "characters": {
+    "NA": "a cute 6-year-old Vietnamese girl with a short black bob haircut with straight bangs, big round brown eyes, rosy cheeks, wearing a bright yellow t-shirt",
+    "BROC": "a small friendly broccoli superhero character with big sparkling eyes, a wide smile, tiny green arms and legs and a little red cape",
+    "CARROT": "a cheerful orange carrot character with big round eyes and leafy green hair",
+    "PEPPER": "a happy shiny red bell pepper character with big round eyes",
+    "GERMS": "small silly round purple germ blobs with goofy grumpy faces, cute and not scary"
+  },
+  "scenes": [
+    {
+      "id": "01_na_gat_rau",
+      "narration": "Ơ kìa, bé Na lại lén đẩy rau xanh ra mép đĩa rồi! Rau có gì đáng sợ đâu nhỉ?",
+      "prompt": "Dining table scene at home: {NA} sits at a wooden family dinner table and pouts, slowly pushing green broccoli and leafy vegetables to the edge of her plate with her spoon, slow push-in camera.",
+      "clip": "candidates/01_na_gat_rau_a.mp4",
+      "clip_in": 0.0,
+      "refs": [
+        "Girl standing in friendly pose"
+      ]
+    },
+    {
+      "id": "02_sieu_nhan_sup_lo",
+      "narration": "Bỗng, một cây súp lơ nhỏ bật dậy, tung chiếc áo choàng đỏ. Xin chào, tớ là Siêu Nhân Súp Lơ!",
+      "prompt": "Magical surprise on the dinner plate: {BROC} jumps up from the plate, his red cape flutters, he strikes a proud hero pose and waves hello, while {NA} gasps in amazement in the background, sparkles in the air.",
+      "clip": "candidates/02_sieu_nhan_sup_lo_a.mp4",
+      "clip_in": 0.5,
+      "refs": [
+        "Girl standing in friendly pose",
+        "Broccoli superhero character"
+      ]
+    },
+    {
+      "id": "03_bay_vao_co_the",
+      "narration": "Siêu Nhân Súp Lơ nắm tay Na, thu nhỏ lại, rồi cùng bay vào khám phá bên trong cơ thể.",
+      "prompt": "Fantastic flying journey: tiny {NA} holds hands with {BROC} and they fly happily through a glowing, soft, candy-colored tunnel of pink and orange rounded shapes, a cute cartoon world inside the body, camera follows them from behind.",
+      "clip": "candidates/03_bay_vao_co_the_b.mp4",
+      "clip_in": 0.5,
+      "refs": [
+        "Girl standing in friendly pose",
+        "Broccoli superhero character"
+      ]
+    },
+    {
+      "id": "04_ban_ca_rot",
+      "narration": "Đây là bạn Cà Rốt. Cà rốt giúp cơ thể tạo ra vitamin A, để đôi mắt luôn sáng khỏe.",
+      "prompt": "Inside a glowing candy-colored cartoon world with soft pink and orange rounded tunnel walls and floating bubbles: {CARROT} bounces up and waves hello to {NA} and {BROC}; the little girl smiles and her big eyes sparkle with tiny twinkling stars, warm golden glow, gentle orbit camera.",
+      "clip": "candidates/04_ban_ca_rot_d.mp4",
+      "clip_in": 0.8,
+      "refs": [
+        "Orange carrot character",
+        "Girl standing in friendly pose",
+        "Broccoli superhero character"
+      ]
+    },
+    {
+      "id": "05_rau_la_xanh",
+      "narration": "Các bạn rau lá xanh như rau ngót, cải bó xôi mang theo chất sắt, giúp máu khỏe để Na chạy nhảy thật nhanh nhẹn.",
+      "prompt": "Joyful running on a sunny cartoon meadow: {NA} runs and jumps energetically alongside a group of dancing leafy green vegetable characters with happy faces, spinach and bok choy, tracking side camera, bright blue sky.",
+      "clip": "candidates/05_rau_la_xanh_a.mp4",
+      "clip_in": 0.3,
+      "refs": [
+        "Girl standing in friendly pose"
+      ]
+    },
+    {
+      "id": "06_chat_xo_chiec_choi",
+      "narration": "Còn chất xơ trong rau giống như chiếc chổi nhỏ, giúp bụng nhẹ nhàng và đi vệ sinh dễ dàng hơn.",
+      "prompt": "Cleaning sparkle inside a cute cartoon tummy: a little magic broom made of green leaves sweeps happily along a clean, bright, pastel-colored round tunnel, leaving sparkles behind, {BROC} gives a thumbs up, smooth dolly camera.",
+      "clip": "candidates/06_chat_xo_chiec_choi_a.mp4",
+      "clip_in": 0.5,
+      "refs": [
+        "Broccoli superhero character"
+      ]
+    },
+    {
+      "id": "07_vi_khuan_tan_cong",
+      "narration": "Ôi không! Đội quân vi khuẩn xấu đang ùa tới! Na và Siêu Nhân Súp Lơ phải làm sao đây?",
+      "prompt": "Funny surprise attack: a crowd of {GERMS} bounces toward the camera in a goofy march, while {NA} and {BROC} look surprised with wide eyes, playful dramatic lighting, quick push-in camera.",
+      "clip": "candidates/07_vi_khuan_tan_cong_b.mp4",
+      "clip_in": 0.8,
+      "refs": [
+        "Girl standing in friendly pose",
+        "Broccoli superhero character"
+      ]
+    },
+    {
+      "id": "08_tam_khien_vitamin_c",
+      "narration": "Đừng lo! Vitamin C trong súp lơ và ớt chuông tạo thành tấm khiên, giúp cơ thể chống lại vi khuẩn.",
+      "prompt": "Heroic glowing shield moment: {BROC} and {PEPPER} raise their arms together and create a big glowing green and orange bubble shield; {GERMS} bounce off the shield harmlessly and roll away, sparkles burst, low-angle heroic camera.",
+      "clip": "candidates/08_tam_khien_vitamin_c_a.mp4",
+      "clip_in": 0.8,
+      "refs": [
+        "Broccoli superhero character",
+        "Red bell pepper character"
+      ]
+    },
+    {
+      "id": "09_na_an_rau",
+      "narration": "Trở về bàn ăn, Na gắp ngay một miếng rau thật to và reo lên: Ngon quá đi!",
+      "prompt": "Happy family dinner: {NA} sits at the wooden dinner table and happily eats green vegetables with chopsticks, smiling widely with delight, her smiling parents beside her, warm cozy evening light, slow pull-back camera.",
+      "clip": "candidates/09_na_an_rau_b.mp4",
+      "clip_in": 0.3,
+      "refs": [
+        "Girl standing in friendly pose"
+      ]
+    },
+    {
+      "id": "10_dia_rau_cau_vong",
+      "narration": "Các bạn nhỏ ơi, mỗi bữa ăn hãy có thật nhiều rau, đủ màu xanh, đỏ, cam, vàng nhé!",
+      "prompt": "Rainbow vegetable plate close-up: a white plate of colorful fresh vegetables, green broccoli, red tomatoes, orange carrots and yellow corn, arranged into a big smiling face, the vegetables gently wiggle and smile, slow top-down push-in camera.",
+      "clip": "candidates/10_dia_rau_cau_vong_b.mp4",
+      "clip_in": 0.3,
+      "refs": []
+    },
+    {
+      "id": "11_tam_biet",
+      "narration": "Ăn rau mỗi ngày, lớn nhanh khỏe mạnh! Hẹn gặp lại các bạn nhé!",
+      "prompt": "Cheerful goodbye in a sunny vegetable garden: {NA} together with {BROC}, {CARROT} and {PEPPER} wave goodbye at the camera and jump happily, falling colorful leaf confetti, slow pull-back camera.",
+      "clip": "candidates/11_tam_biet_a.mp4",
+      "clip_in": 0.3,
+      "refs": [
+        "Four characters standing"
+      ]
+    }
+  ],
+  "remove_logo": false,
+  "keep_together": [],
+  "thumbnail": {
+    "scene": "02",
+    "time": 3.3,
+    "lines": [
+      "BÉ ĂN",
+      "RAU ĐI!"
+    ],
+    "side": "right"
+  }
+}

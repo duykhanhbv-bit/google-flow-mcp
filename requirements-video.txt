@@ -1,0 +1,5 @@
+# Phụ thuộc thêm cho skill tao-video-hoat-hinh (dựng video, kiểm giọng, thumbnail)
+numpy>=1.26
+scipy>=1.11
+Pillow>=10.0.0
+faster-whisper>=1.0.0
