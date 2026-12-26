@@ -246,6 +246,17 @@ LOGIN_HTML = """<!DOCTYPE html>
 </html>
 """
 
+ABOUT_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Google Flow - AI Creative Studio</title></head>
+<body>
+  <h1>Google Flow</h1>
+  <p>Your AI creative studio built with Google's advanced generative models.</p>
+  <button>Create with Google Flow</button>
+</body>
+</html>
+"""
+
 
 class MockFlowServer:
     """Chạy Mock Google Flow SPA trên 127.0.0.1:<port>."""
@@ -267,6 +278,7 @@ class MockFlowServer:
         app.router.add_get("/project/{project_id}", self._project)
         app.router.add_get("/captcha-gate", self._captcha)
         app.router.add_get("/login-gate", self._login)
+        app.router.add_get("/about", self._about)
         app.router.add_get("/media/clip_audio.mp4", self._serve_clip_audio)
         app.router.add_get("/media/clip_silent.mp4", self._serve_clip_silent)
         app.router.add_get("/media/ref.png", self._serve_image)
@@ -295,6 +307,9 @@ class MockFlowServer:
         if req.cookies.get("flow_session") == "valid_user":
             raise web.HTTPFound("/")
         return web.Response(text=LOGIN_HTML, content_type="text/html")
+
+    async def _about(self, _req: web.Request) -> web.Response:
+        return web.Response(text=ABOUT_HTML, content_type="text/html")
 
     async def _serve_clip_audio(self, _req: web.Request) -> web.FileResponse:
         return web.FileResponse(self.fixtures["clip_audio"])

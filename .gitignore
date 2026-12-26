@@ -24,3 +24,8 @@ scripts/watermark_unblend.py
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Bản cài cục bộ và gói phát hành
+.venv/
+dist/
+mcp_config_mau.json

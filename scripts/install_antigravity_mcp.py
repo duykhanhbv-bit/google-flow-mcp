@@ -19,11 +19,11 @@ if str(PROJECT_ROOT) not in sys.path:
 from flow_mcp.console_utf8 import setup_windows_console_utf8  # noqa: E402
 
 DEFAULT_CONFIG_PATH = Path.home() / ".gemini" / "config" / "mcp_config.json"
-DEFAULT_PYTHON_EXE = r"C:\Python312\tools\python.exe"
+VENV_PYTHON_EXE = PROJECT_ROOT / ".venv" / "Scripts" / "python.exe"
 
 
 def build_server_entry(python_exe: str | None = None) -> dict[str, Any]:
-    py = python_exe or (DEFAULT_PYTHON_EXE if Path(DEFAULT_PYTHON_EXE).exists() else sys.executable)
+    py = python_exe or (str(VENV_PYTHON_EXE) if VENV_PYTHON_EXE.exists() else sys.executable)
     run_mcp_path = str(PROJECT_ROOT / "run_mcp.py")
     return {
         "command": py,
@@ -127,6 +127,7 @@ def main() -> int:
     setup_windows_console_utf8()
     parser = argparse.ArgumentParser(description="Đăng ký Google Flow MCP vào Antigravity")
     parser.add_argument("--config-path", type=Path, default=DEFAULT_CONFIG_PATH)
+    parser.add_argument("--python-exe", default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
@@ -138,7 +139,9 @@ def main() -> int:
             print(f"[OK] Handshake MCP stdio thành công với {res['tool_count']} tools.")
             return 0
 
-        res = register_mcp_server(config_path=args.config_path, dry_run=args.dry_run)
+        res = register_mcp_server(
+            config_path=args.config_path, python_exe=args.python_exe, dry_run=args.dry_run
+        )
         print(f"[OK] Đã cập nhật mục 'google-flow' tại: {res['config_path']}")
         if res["backup_path"]:
             print(f"[+] Đã sao lưu bản cũ tại: {res['backup_path']}")

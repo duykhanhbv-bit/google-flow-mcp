@@ -7,7 +7,7 @@ description: Quy trình điều khiển Google Flow qua MCP `google-flow` từ A
 
 ## 1. Kiểm tra kết nối trước khi chạy (Pre-flight)
 1. Gọi `flow_status`.
-2. Nếu `cdp_reachable=false` hoặc `auth_state="not_connected"`: gọi `flow_launch_browser` (mặc định mở Microsoft Edge tại `https://flow.google.com/`, hoặc nhắc người dùng mở `launch_flow_edge.bat`).
+2. Nếu `cdp_reachable=false` hoặc `auth_state="not_connected"`: gọi `flow_launch_browser` (mặc định mở Microsoft Edge tại `https://flow.google.com/`, hoặc nhắc người dùng mở `2_MO_EDGE_FLOW.bat` (Edge cổng 9222)).
 3. Nếu nhận `status="action_required"` (`login_required` hoặc `captcha_required`):
    - **Dừng ngay**, không thử vượt CAPTCHA hay thao tác tiếp.
    - Nếu là `login_required`: gọi `flow_get_signin_link(copy_to_clipboard=True)` để lấy & copy link Sign-In (`https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fflow.google.com%2F`) cho người dùng dán sang trình duyệt đã đăng nhập sẵn (rồi gắn bằng `flow_connect_cdp` nếu trình duyệt đó mở CDP, hoặc nạp cookie JSON qua `flow_import_session`, hoặc đăng nhập trực tiếp 1 lần trên Edge CDP của MCP).

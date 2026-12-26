@@ -142,3 +142,36 @@ def test_default_config_points_to_edge_and_flow_google_com() -> None:
     cfg = FlowConfig()
     assert cfg.flow_url == "https://flow.google.com/"
     assert cfg.chrome_executable.lower().endswith("msedge.exe")
+
+
+def test_detect_page_gate_treats_about_landing_as_login_required(tmp_path: Path) -> None:
+    import asyncio
+
+    from playwright.async_api import async_playwright
+
+    from flow_mcp.browser_driver import FlowBrowserDriver
+    from flow_mcp.config import FlowConfig, SelectorRegistry
+    from flow_mcp.models import AuthState
+    from tests.mock_flow_server import MockFlowServer
+
+    async def run() -> tuple[AuthState, AuthState]:
+        server = MockFlowServer(tmp_path / "fixtures")
+        base = await server.start()
+        config = FlowConfig(data_dir=tmp_path / "data", output_dir=tmp_path / "out")
+        driver = FlowBrowserDriver(config, SelectorRegistry(config.selectors_path))
+        try:
+            async with async_playwright() as pw:
+                browser = await pw.chromium.launch(headless=True)
+                page = await browser.new_page()
+                await page.goto(f"{base}/about")
+                about_state, _ = await driver.detect_page_gate(page)
+                await page.goto(f"{base}/")
+                dashboard_state, _ = await driver.detect_page_gate(page)
+                await browser.close()
+                return about_state, dashboard_state
+        finally:
+            await server.stop()
+
+    about_state, dashboard_state = asyncio.run(run())
+    assert about_state == AuthState.LOGIN_REQUIRED
+    assert dashboard_state == AuthState.AUTHENTICATED

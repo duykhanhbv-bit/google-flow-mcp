@@ -16,32 +16,44 @@ MCP server giúp các agent lập trình AI (Claude Code, Codex, Antigravity, Cu
 - Windows 10/11 (đã kiểm), Python ≥ 3.11, Microsoft Edge hoặc Google Chrome, FFmpeg/FFprobe có libass trong `PATH`.
 - Tài khoản Google dùng được Google Flow.
 
-## Cài đặt
+## Chạy nhanh trên Windows (bản .zip)
+1. Giải nén `google-flow-mcp_v*.zip` vào một thư mục cố định (ví dụ `D:\google-flow-mcp`). Đừng chuyển thư mục sau khi cài, vì agent ghi nhớ đường dẫn tuyệt đối.
+2. Nhấp đúp **`1_CAI_DAT.bat`**. Bộ cài:
+   - tìm Python 3.11+ (thiếu thì hỏi cài bằng `winget`), tạo môi trường riêng `.venv` và cài thư viện;
+   - kiểm tra Microsoft Edge và FFmpeg (thiếu FFmpeg thì hỏi cài bằng `winget`);
+   - hỏi từng agent tìm thấy trên máy (Codex, Claude Code, Antigravity) có muốn kết nối MCP `google-flow` không;
+   - ghi `mcp_config_mau.json` (đường dẫn đã điền sẵn) để dán vào Cursor, Claude Desktop hay client khác;
+   - khởi động thử server và báo đủ 21 tool.
+3. Nhấp đúp **`2_MO_EDGE_FLOW.bat`**: mở Edge với cổng điều khiển cố định **9222** và hồ sơ riêng `data\edge_profile`. Đăng nhập Google Flow **một lần** trong cửa sổ này; các lần sau phiên được giữ lại.
+4. Khởi động lại agent rồi yêu cầu, ví dụ: *"dùng google-flow kiểm tra trạng thái rồi tạo một video 8 giây về …"*.
+
+`3_KIEM_TRA.bat` kiểm tra lại bất cứ lúc nào: server, số tool, Edge ở cổng 9222, FFmpeg. Chạy lại `1_CAI_DAT.bat` không làm hỏng gì: nó dùng lại `.venv` và cập nhật mục `google-flow` của từng agent.
+
+Lưu ý:
+- Mỗi lần dùng, mở Edge bằng `2_MO_EDGE_FLOW.bat` (không phải biểu tượng Edge thường), vì chỉ cửa sổ này mở cổng 9222. Cửa sổ Edge thường của bạn vẫn dùng song song được.
+- Codex hỏi duyệt trước khi gọi tool MCP: bấm đồng ý. Ở chế độ `codex exec` không tương tác, lệnh gọi tool sẽ bị từ chối.
+- Thư mục `data\` chứa phiên đăng nhập Google của bạn: đừng gửi thư mục này cho người khác.
+
+## Cài thủ công (mọi hệ điều hành)
 ```powershell
 git clone https://github.com/duykhanhbv-bit/google-flow-mcp.git
 cd google-flow-mcp
 python -m pip install -r requirements.txt
-python -m playwright install chromium
+python -m playwright install chromium   # chỉ cần cho bộ test hoặc chế độ playwright_headless
 ```
 
-## Đăng nhập Google Flow
-1. Mở Edge ở chế độ CDP với hồ sơ riêng `data/edge_profile`: chạy `launch_flow_edge.bat` (hoặc `launch_flow_chrome.bat` cho Chrome).
-2. Đăng nhập Google **một lần** trong cửa sổ vừa mở. Các lần sau phiên được giữ trong hồ sơ.
-3. Cách khác: `flow_connect_cdp("http://127.0.0.1:9223")` để gắn vào trình duyệt đã đăng nhập đang mở cổng CDP, hoặc `flow_import_session("<file cookie JSON>")`. File cookie là bí mật: không đưa vào repo.
+Đăng nhập: mở Edge/Chrome với `--remote-debugging-port=9222 --user-data-dir=<thư mục hồ sơ riêng>` (Windows: `2_MO_EDGE_FLOW.bat` hoặc `launch_flow_chrome.bat`), rồi đăng nhập Google Flow. Cách khác: `flow_connect_cdp("http://127.0.0.1:9223")` để gắn vào trình duyệt đã đăng nhập đang mở cổng CDP khác, hoặc `flow_import_session("<file cookie JSON>")`. File cookie là bí mật: không đưa vào repo.
 
-## Kết nối với agent
-Lệnh chạy server: `python <đường_dẫn_repo>/run_mcp.py` (giao thức stdio).
+Kết nối agent (lệnh chạy server: `python <đường_dẫn_repo>/run_mcp.py`, giao thức stdio):
 
 **Claude Code**
 ```powershell
-claude mcp add google-flow -- python C:\path\to\google-flow-mcp\run_mcp.py
+claude mcp add google-flow -s user -- python C:\path\to\google-flow-mcp\run_mcp.py
 ```
 
-**Codex** (`~/.codex/config.toml`)
-```toml
-[mcp_servers.google-flow]
-command = "python"
-args = ['C:\path\to\google-flow-mcp\run_mcp.py']
+**Codex**
+```powershell
+codex mcp add google-flow -- python C:\path\to\google-flow-mcp\run_mcp.py
 ```
 
 **Antigravity**: chạy `install_antigravity.bat` (ghi vào `%USERPROFILE%\.gemini\config\mcp_config.json`, có sao lưu file cũ).
@@ -60,10 +72,14 @@ Biến môi trường tuỳ chọn: `FLOW_MCP_DATA_DIR`, `FLOW_MCP_OUTPUT_DIR`, 
 
 ## Kiểm thử
 ```powershell
+.\3_KIEM_TRA.bat
 python -m pytest -q tests/
 python scripts/verify_mcp_e2e.py
 ```
 Test dùng máy chủ Flow giả lập (`tests/mock_flow_server.py`), không cần tài khoản Google.
+
+## Đóng gói bản .zip
+`python scripts/build_release.py` tạo `dist/google-flow-mcp_v<phiên bản>.zip` chỉ từ các file được git theo dõi hoặc không bị `.gitignore` chặn (không có `data/`, `output/`, `.venv/`), rồi quét lộ thông tin cá nhân trước khi ghi.
 
 ## Bảo mật
 - Không commit `data/` (hồ sơ trình duyệt, phiên đăng nhập), file cookie, `.env`.

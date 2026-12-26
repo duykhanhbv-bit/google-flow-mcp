@@ -335,6 +335,15 @@ class FlowBrowserDriver:
                 "Cần đăng nhập tài khoản Google trên cửa sổ Chrome rồi thử lại.",
             )
 
+        # Chưa đăng nhập, Flow chuyển sang trang giới thiệu /about (nút "Create with Google Flow").
+        landing_path = urlparse(url).path.rstrip("/")
+        if not has_flow_ui and (landing_path.endswith("/about") or "create with google flow" in low_text):
+            return (
+                AuthState.LOGIN_REQUIRED,
+                "Chưa đăng nhập Google Flow: trang đang hiện phần giới thiệu. "
+                "Bấm 'Create with Google Flow' và đăng nhập Google trên cửa sổ trình duyệt, rồi gọi lại tool.",
+            )
+
         try:
             has_signin_gate = await pg.locator("[data-login-gate]").count() > 0
             if has_signin_gate:
